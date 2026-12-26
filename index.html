@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mes Capsules</title>
+<meta name="description" content="Un album pour ranger et retrouver ses capsules de champagne. Tout reste sur l'appareil.">
+<meta name="theme-color" content="#8f1426">
+<meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mes Capsules">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-album" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.6" cy="8.6" r="2.4"/><circle cx="15.4" cy="8.6" r="2.4"/><circle cx="8.6" cy="15.4" r="2.4"/><circle cx="15.4" cy="15.4" r="2.4"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="8" y="4" width="5" height="16" rx="1.2"/><path d="m14.2 5.6 4-1.1 3.6 14-4 1z"/><path d="M3 8h10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-wanted" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m15.8 15.8 4.9 4.9"/><path d="m10.5 6.9 1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.8-2.5h6.4L17 8h3a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9.500A1.500 1.500 0 0 1 4 8z"/><circle cx="12" cy="13.300" r="3.700"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.700"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4.500 4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.500h14M14 4.500l4 4-4 4M20 15.500H6M10 11.500l-4 4 4 4"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></symbol>
+  <symbol id="i-safe" viewBox="0 0 24 24"><path d="M12 3 4.500 6v5.500c0 4.500 3 7.800 7.500 9.500 4.500-1.700 7.500-5 7.500-9.500V6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M8 7l4-4 4 4"/><path d="M8 10.500H6.500A1.500 1.500 0 0 0 5 12v7a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 19v-7a1.500 1.500 0 0 0-1.500-1.500H16"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16 4.500l3.500 3.500L8.500 19z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.500 11V4.500a1 1 0 0 1 1-1H11l9.500 9.500-7.500 7.500z"/><circle cx="8" cy="8" r="1.500"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="41" fill="#c98a12"/>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#f3c64f" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 10.733"/>
+    <circle cx="50" cy="50" r="37" fill="#f7d675"/><circle cx="50" cy="50" r="31" fill="#b3182d"/>
+    <circle cx="50" cy="50" r="27.500" fill="none" stroke="#f7d675" stroke-width="1.500"/>
+    <path d="M42.500 31h15c.8 12-1.300 20-6 21.800V66h6.500v3H42v-3h6.500V52.800C43.800 51 41.700 43 42.500 31z" fill="#fff6dd"/>
+    <path d="M43.200 39h13.600c-.7 6.600-2.900 10.800-6.800 11-3.900-.2-6.100-4.400-6.800-11z" fill="#f0b429"/>
+  </symbol>
+</svg>
+
+<header id="bar">
+  <button id="back" class="bar-button" type="button" aria-label="Retour" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+  <h1 id="title">Mes Capsules</h1>
+</header>
+
+<div id="update" class="notice update" role="status" hidden>
+  <p>Une nouvelle version est prête.</p>
+  <button class="btn btn-gold" type="button">Mettre à jour</button>
+</div>
+
+<main id="view" tabindex="-1"></main>
+
+<nav id="tabs" aria-label="Navigation principale">
+  <a href="#/album" data-tab="album"><svg class="icon" aria-hidden="true"><use href="#i-album"/></svg><span>Album</span></a>
+  <a href="#/collections" data-tab="collections"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg><span>Collections</span></a>
+  <a href="#/ajouter" data-tab="ajouter" class="tab-add"><span class="tab-cap"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span><span>Ajouter</span></a>
+  <a href="#/recherchees" data-tab="recherchees"><svg class="icon" aria-hidden="true"><use href="#i-wanted"/></svg><span>Recherchées</span></a>
+  <a href="#/menu" data-tab="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></a>
+</nav>
+
+<div id="toast" role="status" aria-live="polite" popover="manual"></div>
+
+<noscript><p class="notice">Mes Capsules a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<!-- Shared pieces -->
+<template id="t-empty">
+  <div class="empty">
+    <div class="empty-row" aria-hidden="true"><i class="well"></i><i class="well"><svg><use href="#i-cap"/></svg></i><i class="well"></i></div>
+    <h2 data-f="title"></h2><p data-f="text"></p>
+    <a class="btn btn-red" data-f="action"></a>
+  </div>
+</template>
+<template id="t-cell">
+  <a class="cell">
+    <span class="well"><img alt="" decoding="async" draggable="false"><b class="badge" data-f="badge"></b></span>
+    <span class="cell-name" data-f="name"></span><span class="cell-sub" data-f="sub"></span>
+  </a>
+</template>
+<template id="t-well"><i class="well" aria-hidden="true"></i></template>
+<template id="t-sheet"><section class="sheet"></section></template>
+<template id="t-ask">
+  <dialog class="dialog"><h2 data-f="title"></h2><p data-f="text"></p><div class="dialog-actions"></div></dialog>
+</template>
+<template id="t-ask-button"><button type="button" class="btn"></button></template>
+<template id="t-ask-text">
+  <dialog class="dialog"><form novalidate>
+    <h2 data-f="title"></h2><p data-f="text"></p>
+    <label class="field"><span data-f="label"></span><input type="text" maxlength="80" autocomplete="off" enterkeyhint="done"></label>
+    <p class="field-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="btn btn-red" type="submit" data-f="ok"></button><button class="btn btn-plain" type="button" data-value="">Annuler</button></div>
+  </form></dialog>
+</template>
+<template id="t-confetti"><canvas class="confetti" aria-hidden="true"></canvas></template>
+<template id="t-crop">
+  <dialog class="crop" aria-label="Cadrer la photo">
+    <div class="crop-head"><h2>Placer la capsule dans le cercle</h2><p>Glisser la photo avec le doigt, écarter deux doigts pour agrandir.</p></div>
+    <div class="crop-stage"><div class="crop-ring"></div></div>
+    <div class="crop-foot">
+      <div class="crop-zoom">
+        <button type="button" class="round" data-zoom="out" aria-label="Réduire"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <input type="range" min="0" max="1" step="0.005" value="0" aria-label="Agrandissement">
+        <button type="button" class="round" data-zoom="in" aria-label="Agrandir"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="crop-actions"><button type="button" class="btn btn-ghost" data-value="">Annuler</button><button type="button" class="btn btn-gold" data-value="ok">Valider</button></div>
+    </div>
+  </dialog>
+</template>
+
+<!-- Album -->
+<template id="t-album">
+  <div class="album">
+    <div class="notice reminder" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-safe"/></svg>
+      <p data-f="reminder"></p>
+      <div class="row"><a class="btn btn-gold" href="#/sauvegarde">Sauvegarder</a><button class="btn btn-plain" type="button" data-a="later">Plus tard</button></div>
+    </div>
+    <div class="tools">
+      <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Chercher" aria-label="Chercher une capsule" autocomplete="off" autocorrect="off" enterkeyhint="search"></label>
+      <button class="btn btn-plain filter-button" type="button" aria-expanded="false" aria-controls="filters"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span>Trier</span><b data-f="active"></b></button>
+    </div>
+    <div class="filters" id="filters" hidden>
+      <label class="field"><span>Trier par</span><select name="sort"><option value="recent">Ajout récent</option><option value="maison">Maison</option><option value="annee">Année</option><option value="valeur">Valeur</option></select></label>
+      <label class="field"><span>Collection</span><select name="collection"><option value="">Toutes</option></select></label>
+      <label class="field"><span>Couleur</span><select name="couleur"><option value="">Toutes</option></select></label>
+      <label class="switch"><input type="checkbox" name="doubles"><span>Seulement les doubles</span></label>
+      <button class="btn btn-plain" type="button" data-a="reset">Tout afficher</button>
+    </div>
+    <p class="count" data-f="count" aria-live="polite"></p>
+    <div class="sheets"></div>
+  </div>
+</template>
+
+<!-- Cap -->
+<template id="t-cap">
+  <article class="cap">
+    <div class="hero"><span class="well"><img alt="Photo de la capsule"></span></div>
+    <div class="card">
+      <h2 data-f="maison"></h2><p class="lead" data-f="nom"></p>
+      <dl class="facts"></dl>
+      <p class="hint" data-f="source"></p>
+      <p class="notes" data-f="notes"></p>
+      <div class="pills" data-l="collections"></div>
+      <p class="hint" data-f="added"></p>
+    </div>
+    <div class="stack"><a class="btn btn-red" data-a="edit"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Modifier</a><button class="btn btn-danger" type="button" data-a="delete"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Supprimer</button></div>
+  </article>
+</template>
+<template id="t-fact"><div><dt data-f="k"></dt><dd><i class="swatch" hidden></i><span data-f="v"></span></dd></div></template>
+<template id="t-pill"><a class="pill"></a></template>
+
+<!-- Add: photo step -->
+<template id="t-photo">
+  <div class="photo-step">
+    <p class="lead" data-f="intro"></p>
+    <div class="viewfinder" aria-hidden="true"><i class="well"><svg><use href="#i-cap"/></svg></i></div>
+    <div class="shutter-row">
+      <label class="side"><input type="file" accept="image/*" data-a="gallery"><span class="round big"><svg class="icon" aria-hidden="true"><use href="#i-gallery"/></svg></span><span>Mes photos</span></label>
+      <label class="shutter"><input type="file" accept="image/*" capture="environment" data-a="camera"><span class="shutter-disc"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><span>Prendre une photo</span></label>
+      <span class="side"></span>
+    </div>
+    <button class="btn btn-plain" type="button" data-a="reuse" hidden>Garder la photo déjà enregistrée</button>
+    <p class="hint center">Poser la capsule à plat, près d'une fenêtre, sans flash.</p>
+  </div>
+</template>
+
+<!-- Cap and wanted form -->
+<template id="t-form">
+  <form class="form" novalidate autocomplete="off">
+    <div class="form-photo">
+      <span class="well"><img alt="Photo de la capsule"></span>
+      <label class="btn btn-plain file-button"><input type="file" accept="image/*" data-a="photo"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span data-f="photoLabel">Changer la photo</span></label>
+    </div>
+    <p class="hint center" data-f="intro"></p>
+    <div class="card fields">
+      <div class="field"><label for="f-maison">Maison</label><input id="f-maison" name="maison" type="text" maxlength="120" placeholder="Nom du champagne" autocapitalize="words" autocorrect="off" enterkeyhint="next"><div class="suggestions" hidden></div><p class="field-error" role="alert" hidden></p></div>
+      <div class="field" data-only="cap"><label for="f-numero">N° Lambert</label><input id="f-numero" name="numero" type="text" maxlength="60" placeholder="Exemple : 12 ou 2.a" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"><p class="field-error" role="alert" hidden></p></div>
+      <p class="reference-note" data-only="cap" aria-live="polite" hidden></p>
+      <div class="field"><label for="f-nom">Description</label><input id="f-nom" name="nom" type="text" maxlength="200" placeholder="Couronne dorée, fond rouge" enterkeyhint="next"></div>
+      <div class="field"><label for="f-annee">Année</label><input id="f-annee" name="annee" type="text" inputmode="numeric" maxlength="4" placeholder="Si elle est connue"><p class="field-error" role="alert" hidden></p></div>
+      <div data-only="cap">
+        <fieldset class="field"><legend>Couleur principale</legend><div class="swatches"></div></fieldset>
+        <div class="field"><label for="f-quantite">Quantité</label>
+          <div class="stepper"><button type="button" class="round" data-step="-1" aria-label="Une de moins"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="f-quantite" name="quantite" type="text" inputmode="numeric" maxlength="4" value="1"><button type="button" class="round" data-step="1" aria-label="Une de plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          <p class="field-error" role="alert" hidden></p></div>
+        <fieldset class="field"><legend>Collections</legend><div class="pills checks"></div><button type="button" class="btn btn-plain small" data-a="new-collection"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nouvelle collection</button></fieldset>
+        <div class="pair">
+          <div class="field"><label for="f-cote">Cote</label><div class="euro"><input id="f-cote" name="cote" type="text" inputmode="decimal" maxlength="12" placeholder="3,50"><span aria-hidden="true">€</span></div><p class="field-error" role="alert" hidden></p></div>
+          <div class="field"><label for="f-edition">Édition</label><input id="f-edition" name="edition" type="text" maxlength="60" placeholder="Lambert 2024" autocorrect="off"></div>
+        </div>
+        <div class="field"><label for="f-valeur">Mon estimation</label><p class="hint">Si elle est remplie, elle passe avant la cote.</p><div class="euro"><input id="f-valeur" name="valeur" type="text" inputmode="decimal" maxlength="10" placeholder="Exemple : 3,50"><span aria-hidden="true">€</span></div><p class="field-error" role="alert" hidden></p></div>
+      </div>
+      <div class="field"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" rows="3" maxlength="4000" placeholder="Origine, souvenir, état..."></textarea></div>
+    </div>
+    <div class="form-end"><button class="btn btn-red" type="submit" data-f="save">Enregistrer</button></div>
+    <button class="btn btn-danger" type="button" data-a="delete" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Supprimer</button>
+  </form>
+</template>
+<template id="t-swatch"><label class="swatch-choice"><input type="radio" name="couleur"><i class="swatch"></i><span></span></label></template>
+<template id="t-check"><label class="pill"><input type="checkbox" name="collections"><span></span></label></template>
+<template id="t-suggestion"><button type="button" class="pill"></button></template>
+
+<!-- Collections -->
+<template id="t-collections"><div class="shelf"><div class="shelf-grid"></div><button class="btn btn-red" type="button" data-a="new"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nouvelle collection</button></div></template>
+<template id="t-book"><a class="book"><span class="mosaic"><i class="well"><img alt=""></i><i class="well"><img alt=""></i><i class="well"><img alt=""></i><i class="well"><img alt=""></i></span><strong data-f="nom"></strong><span data-f="count"></span></a></template>
+<template id="t-collection">
+  <div>
+    <div class="row collection-actions"><a class="btn btn-gold" data-a="choose"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Choisir les capsules</a><button class="btn btn-plain" type="button" data-a="rename">Renommer</button></div>
+    <p class="count" data-f="count"></p><div class="sheets"></div>
+    <button class="btn btn-danger wide" type="button" data-a="delete"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Supprimer la collection</button>
+  </div>
+</template>
+<template id="t-choose"><div class="choosing"><p class="count">Toucher les capsules à ranger dans cette collection.</p><div class="sheets"></div><div class="form-end floating"><button class="btn btn-red" type="button" data-a="done" data-f="done"></button></div></div></template>
+
+<!-- Wanted -->
+<template id="t-wanted"><div class="wanted"><ul class="list"></ul><a class="btn btn-red" href="#/recherchees/nouvelle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Ajouter une recherche</a></div></template>
+<template id="t-wanted-item">
+  <li class="card wanted-item">
+    <a class="wanted-main"><span class="well missing"><img alt=""><em aria-hidden="true">?</em></span><span class="text"><strong data-f="maison"></strong><span data-f="nom"></span><span data-f="annee"></span><span class="notes" data-f="notes"></span></span><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg></a>
+    <button class="btn btn-green" type="button">Trouvée !</button>
+  </li>
+</template>
+
+<!-- Doubles -->
+<template id="t-doubles">
+  <div><p class="lead" data-f="summary"></p><ul class="list doubles"></ul><button class="btn btn-red wide" type="button" data-a="share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>Partager la liste</button></div>
+</template>
+<template id="t-double"><li><a class="card double"><span class="well"><img alt=""></span><span class="text"><strong data-f="maison"></strong><span data-f="nom"></span><span data-f="annee"></span><span data-f="value"></span></span><span class="spare"><b data-f="n"></b><span data-f="label"></span></span></a></li></template>
+
+<!-- Stats -->
+<template id="t-stats">
+  <div class="stats">
+    <div class="tiles">
+      <div class="tile red"><b data-f="total"></b><span data-f="totalLabel"></span></div>
+      <div class="tile green"><b data-f="distinct"></b><span data-f="distinctLabel"></span></div>
+      <div class="tile orange"><b data-f="houses"></b><span data-f="housesLabel"></span></div>
+      <div class="tile gold"><b data-f="value"></b><span>valeur estimée</span></div>
+    </div>
+    <p class="hint" data-f="valueNote"></p>
+    <section class="card"><h2>Par maison</h2><ul class="bars" data-l="houses"></ul><button class="btn btn-plain" type="button" data-a="all" hidden>Voir toutes les maisons</button></section>
+    <section class="card" data-s="values"><h2>Valeur par maison</h2><ul class="bars gold" data-l="values"></ul></section>
+    <section class="card" data-s="collections"><h2>Par collection</h2><ul class="bars green-bars" data-l="collections"></ul></section>
+    <section class="card" data-s="doubles"><h2>Doubles</h2><p data-f="spares"></p></section>
+    <section class="card"><h2>Par décennie</h2><ul class="bars blue-bars" data-l="decades"></ul></section>
+  </div>
+</template>
+<template id="t-bar"><li><span data-f="label"></span><b data-f="n"></b><small data-f="detail"></small><i class="track"><i class="fill"></i></i></li></template>
+
+<!-- Menu -->
+<template id="t-menu">
+  <div class="menu">
+    <ul class="list">
+      <li><a class="card" href="#/doubles"><span class="disc orange"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></span><span class="text"><strong>Doubles</strong><span data-f="doubles"></span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+      <li><a class="card" href="#/stats"><span class="disc blue"><svg class="icon" aria-hidden="true"><use href="#i-stats"/></svg></span><span class="text"><strong>Statistiques</strong><span>Maisons, années, valeur</span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+      <li><a class="card" href="#/referentiel"><span class="disc plum"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span><span class="text"><strong>Référentiel</strong><span data-f="reference"></span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+      <li><a class="card" href="#/sauvegarde"><span class="disc green"><svg class="icon" aria-hidden="true"><use href="#i-safe"/></svg></span><span class="text"><strong>Sauvegarde</strong><span data-f="backup"></span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+      <li data-only="browser"><a class="card" href="#/installer"><span class="disc red"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="text"><strong>Installer</strong><span>Mettre l'album sur l'écran d'accueil</span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+    </ul>
+    <p class="hint center">Les photos et les fiches restent sur cet appareil. Rien n'est envoyé sur internet.</p>
+  </div>
+</template>
+
+<!-- Reference catalogue -->
+<template id="t-catalogue">
+  <div class="catalogue">
+    <p>Les cotes par maison et numéro. Elles donnent une valeur indicative aux capsules de l'album.</p>
+    <div class="tools"><label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Maison, numéro, description" aria-label="Chercher dans le référentiel" autocomplete="off" autocorrect="off" autocapitalize="none" enterkeyhint="search"></label></div>
+    <p class="count" data-f="count" aria-live="polite"></p>
+    <ul class="list"></ul>
+    <button class="btn btn-plain more" type="button" hidden>Voir la suite</button>
+    <div class="stack">
+      <a class="btn btn-red" href="#/referentiel/nouvelle"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Ajouter une cote</a>
+      <label class="btn btn-plain file-button"><input type="file" accept=".csv,text/csv,text/plain" data-a="import"><span>Importer un fichier CSV</span></label>
+      <progress max="1" value="0" hidden></progress>
+      <p class="status" data-f="working" aria-live="polite"></p>
+      <button class="btn btn-danger" type="button" data-a="clear" hidden>Vider le référentiel</button>
+    </div>
+  </div>
+</template>
+<template id="t-ref"><li><a class="card ref"><span class="text"><strong data-f="maison"></strong><b data-f="numero"></b><span data-f="description"></span></span><span class="price"><b data-f="cote"></b><span data-f="edition"></span></span></a></li></template>
+<template id="t-history"><li><span data-f="edition"></span><b data-f="cote"></b></li></template>
+<template id="t-ref-form">
+  <form class="form" novalidate autocomplete="off">
+    <div class="card fields">
+      <p data-f="linked"></p>
+      <div class="field"><label for="r-maison">Maison</label><input id="r-maison" name="maison" type="text" maxlength="200" autocapitalize="words" autocorrect="off" enterkeyhint="next"></div>
+      <div class="field"><label for="r-numero">N° Lambert</label><input id="r-numero" name="numero" type="text" maxlength="60" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Exemple : 12 ou 2.a" enterkeyhint="next"></div>
+      <div class="field"><label for="r-description">Description</label><input id="r-description" name="description" type="text" maxlength="1000" enterkeyhint="next"></div>
+      <div class="pair">
+        <div class="field"><label for="r-cote">Cote</label><div class="euro"><input id="r-cote" name="cote" type="text" inputmode="decimal" maxlength="12" placeholder="3,50"><span aria-hidden="true">€</span></div></div>
+        <div class="field"><label for="r-edition">Édition</label><input id="r-edition" name="edition" type="text" maxlength="100" placeholder="Lambert 2024" autocorrect="off"></div>
+      </div>
+      <div data-l="history" hidden><h2>Cotes précédentes</h2><ul class="history"></ul></div>
+    </div>
+    <div class="form-end"><button class="btn btn-red" type="submit">Enregistrer</button></div>
+    <button class="btn btn-danger" type="button" data-a="delete" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Supprimer</button>
+  </form>
+</template>
+<template id="t-import-preview">
+  <dialog class="dialog"><h2>Contenu du fichier</h2>
+    <ul class="tally"><li><span>Nouvelles fiches</span><b data-f="added"></b></li><li><span>Fiches mises à jour</span><b data-f="updated"></b></li><li><span>Fiches inchangées</span><b data-f="unchanged"></b></li><li><span>Lignes refusées</span><b data-f="rejected"></b></li></ul>
+    <div class="rejects"><ul></ul><p data-f="more"></p></div>
+    <div class="dialog-actions"><button type="button" class="btn btn-green" data-value="ok" data-f="ok"></button><button type="button" class="btn btn-plain" data-value="">Annuler</button></div>
+  </dialog>
+</template>
+
+<!-- Backup -->
+<template id="t-backup">
+  <div class="backup">
+    <section class="card">
+      <h2>Mettre à l'abri</h2>
+      <p>Un seul fichier contient toutes les fiches et toutes les photos. En cas de perte ou de changement de téléphone, il permet de tout retrouver.</p>
+      <p class="status" data-f="last"></p>
+      <progress max="1" value="0" hidden></progress>
+      <button class="btn btn-red" type="button" data-a="prepare"><svg class="icon" aria-hidden="true"><use href="#i-safe"/></svg><span data-f="prepareLabel">Préparer la sauvegarde</span></button>
+      <div class="ready" hidden>
+        <p class="ready-line"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-f="ready"></span></p>
+        <button class="btn btn-green" type="button" data-a="share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span data-f="shareLabel"></span></button>
+        <p class="hint">Choisir « Enregistrer dans Fichiers », puis iCloud Drive. L'envoyer par mail ou message fonctionne aussi.</p>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Retrouver une sauvegarde</h2>
+      <p>Choisir un fichier « mes-capsules » enregistré auparavant. Il est vérifié avant de toucher à l'album.</p>
+      <progress max="1" value="0" hidden></progress>
+      <label class="btn btn-plain file-button"><input type="file" accept=".zip,application/zip" data-a="import"><span>Choisir le fichier</span></label>
+      <p class="status" data-f="importing"></p>
+    </section>
+  </div>
+</template>
+
+<!-- Install guide -->
+<template id="t-install">
+  <div class="install">
+    <svg class="install-cap" aria-hidden="true"><use href="#i-cap"/></svg>
+    <h2>Mettre l'album sur l'écran d'accueil</h2>
+    <p class="lead">Il s'ouvrira comme une vraie application, même sans internet.</p>
+    <ol class="steps">
+      <li class="card"><b>1</b><p>Dans Safari, toucher le bouton <strong>Partager</strong> <svg class="icon inline" aria-hidden="true"><use href="#i-share"/></svg><small>S'il n'est pas visible, toucher d'abord le bouton de menu à côté de l'adresse du site (trois points ou petites lignes).</small></p></li>
+      <li class="card"><b>2</b><p>Faire défiler, puis toucher <strong>Sur l'écran d'accueil</strong></p></li>
+      <li class="card"><b>3</b><p>Toucher <strong>Ajouter</strong> en haut à droite</p></li>
+      <li class="card"><b>4</b><p>Ouvrir <strong>Mes Capsules</strong> depuis sa nouvelle icône</p></li>
+    </ol>
+    <p class="notice warn">Important : l'album de Safari et celui de l'écran d'accueil sont séparés. Mieux vaut installer d'abord, et ajouter les capsules ensuite.</p>
+    <button class="btn btn-plain wide" type="button" data-a="continue">Continuer dans Safari</button>
+  </div>
+</template>
+
+</body>
+</html>
